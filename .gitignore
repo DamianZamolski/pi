@@ -1,0 +1,8 @@
+# Allowlist: auth.json (OAuth tokens), sessions/ (chat history), npm/ and models-store.json (generated) stay out.
+/*
+!/.gitignore
+!/AGENTS.md
+!/settings.json
+!/caveman.json
+!/extensions/
+!/prompts/
