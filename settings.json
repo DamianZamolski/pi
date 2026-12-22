@@ -28,6 +28,7 @@
   },
   "subagents": {
     "defaultThinking": "xhigh",
+    "defaultInheritGlobalContext": true,
     "agentOverrides": {
       "scout": {
         "thinking": "xhigh"
