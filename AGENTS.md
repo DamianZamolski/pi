@@ -16,12 +16,18 @@ Keep only **functional** comments:
 
 When you edit any file (code, config, scripts), delete every other comment in it as part of the same change. A project's AGENTS.md or documented convention overrides this.
 
+## Language
+
+Write every code artifact in English, whatever language the user writes in: identifiers, file and directory names, comments, test names, log and error messages, branch names, commit and PR text, and repo docs (README, ADRs, plans, `.scratch/` files). Keep identifiers and file names ASCII. Official domain acronyms and registry names stay untranslated inside English names (`validatePesel`, `NipNumber`); translate ordinary words (`faktura` → `invoice`). User-facing UI copy follows the product's audience.
+
+In a repo with non-English names, write new names in English and leave existing ones as they are. A project's AGENTS.md or documented convention overrides this section.
+
 ## Commits
 
 Write every commit message as a Conventional Commit (v1.0.0), including ones you put into plans, tickets or scripts:
 
 - Header `type(scope)!: description`, ≤72 chars. Types: `feat fix docs style refactor perf test build ci chore revert`. Scope optional: a noun naming the touched area.
-- Description in English, imperative, lowercase, no trailing period.
+- Description imperative, lowercase, no trailing period.
 - Body after a blank line when the why isn't obvious.
 - Breaking change: `!` in the header plus a `BREAKING CHANGE: <what breaks>` footer.
 
