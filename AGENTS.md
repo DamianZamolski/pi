@@ -24,6 +24,14 @@ In a repo with non-English names, write new names in English and leave existing 
 
 ## Commits
 
+In a git repo, keep your work committed and pushed:
+
+- **Before your first edit**, if the working tree is dirty, commit the existing changes (tracked and untracked) first, grouped by whole files into one commit per logical change, each message describing what its diff does. Leave out files that look like secrets (`.env`, keys) and name them to the user. Subagents skip this step.
+- **After each finished, verified logical change**, commit only the paths you changed (`git add <paths>`).
+- **Push after every commit** to the checked-out branch, `main` included (`git push -u origin HEAD` when it has no upstream). On rejection, `git pull --rebase` and push again. Subagents commit only; the main session pushes after they return. No remote: commit and say so.
+- Hooks always run and pushes are never forced. When a hook fails on your own changes, fix the cause. Stop and ask the user when a hook fails on their changes, a rebase conflicts (abort it first), or a merge, rebase or cherry-pick is already in progress.
+- Outside a git repo, skip all of this.
+
 Write every commit message as a Conventional Commit (v1.0.0), including ones you put into plans, tickets or scripts:
 
 - Header `type(scope)!: description`, ≤72 chars. Types: `feat fix docs style refactor perf test build ci chore revert`. Scope optional: a noun naming the touched area.
