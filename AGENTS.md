@@ -26,6 +26,12 @@ Write every code artifact in English, whatever language the user writes in: iden
 
 In a repo with non-English names, write new names in English and leave existing ones as they are. A project's AGENTS.md or documented convention overrides this section.
 
+## Command-line flags
+
+In code artifacts you write (scripts, Makefiles, Dockerfiles, CI config, doc snippets, subprocess argument lists), spell each flag in its long form when the tool has one: `rm --recursive --force`, not `rm -rf`. Use the long form only when every platform the file targets accepts it (infer targets from the shebang, base image or CI runner); macOS, BSD and busybox often lack GNU long flags, so keep the short form there.
+
+When you edit a file, rewrite its other short flags the same way as part of the same change. A project's AGENTS.md or documented convention overrides this section.
+
 ## Commits
 
 In a git repo, keep your work committed and pushed:
